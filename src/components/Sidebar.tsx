@@ -2,7 +2,9 @@ import { useState } from "react";
 import {
   Activity,
   Bot,
+  Compass,
   LayoutDashboard,
+  Leaf,
   LineChart,
   Moon,
   Route,
@@ -37,6 +39,8 @@ const NAV_ITEMS: Array<{
   { id: "analytics", label: "Analitik Prediktif", icon: LineChart },
   { id: "predictions", label: "Prediksi Gangguan", icon: ShieldAlert },
   { id: "operations", label: "Penugasan & Hub", icon: Route },
+  { id: "blueprints", label: "Konsep Robot Lokal", icon: Compass },
+  { id: "sdgs", label: "Dampak SDGs", icon: Leaf },
 ];
 
 export function Sidebar({

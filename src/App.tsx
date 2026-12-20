@@ -21,9 +21,11 @@ import {
 import { AnalyticsView } from "./components/AnalyticsView";
 import { AudioAlertModal } from "./components/AudioAlertModal";
 import { FleetTableView } from "./components/FleetTableView";
+import { LocalRobotsView } from "./components/LocalRobotsView";
 import { OperationsView } from "./components/OperationsView";
 import { PredictionsView } from "./components/PredictionsView";
 import { RobotInspectorDrawer } from "./components/RobotInspectorDrawer";
+import { SdgsView } from "./components/SdgsView";
 import { Sidebar } from "./components/Sidebar";
 import { SpatialFleetMap } from "./components/SpatialFleetMap";
 import { VirtualAssistantRobot } from "./components/VirtualAssistantRobot";
@@ -39,6 +41,7 @@ import {
   SPATIAL_ZONES,
   generateInitialTelemetryHistory,
   getImageForRobotType,
+  type LocalRobotConcept,
 } from "./lib/fleetData";
 import {
   applyMitigationToFleet,
@@ -79,6 +82,8 @@ const VIEW_TITLES: Record<NavView, string> = {
   analytics: "Analitik Prediktif",
   predictions: "Prediksi Gangguan",
   operations: "Penugasan & Hub",
+  blueprints: "Konsep Robot Lokal",
+  sdgs: "Dampak SDGs",
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -817,9 +822,15 @@ export default function App() {
       case "navigate":
         if (
           action.view &&
-          ["overview", "fleet", "analytics", "predictions", "operations"].includes(
-            action.view,
-          )
+          [
+            "overview",
+            "fleet",
+            "analytics",
+            "predictions",
+            "operations",
+            "blueprints",
+            "sdgs",
+          ].includes(action.view)
         ) {
           setActiveView(action.view);
           showToast(`Berpindah ke halaman ${VIEW_TITLES[action.view]}.`);
@@ -1480,6 +1491,94 @@ export default function App() {
               missions={missions}
               onCreateMission={handleCreateMission}
               onCompleteMission={handleCompleteMission}
+            />
+          )}
+
+          {activeView === "blueprints" && (
+            <LocalRobotsView
+              onDeployConcept={(concept: LocalRobotConcept) => {
+                const countSame = robots.filter(
+                  (r) => r.type === concept.robotType,
+                ).length;
+                const prefix =
+                  concept.id === "barista"
+                    ? "KR-BR"
+                    : concept.id === "runner"
+                      ? "KR-UM"
+                      : "KR-AG";
+                const newId = `${prefix}${String(countSame + 1).padStart(2, "0")}`;
+                const unitName = `${concept.defaultUnitName.split("-")[0]}-${String(
+                  countSame + 1,
+                ).padStart(2, "0")}`;
+                const hub =
+                  concept.id === "agritech"
+                    ? INITIAL_HUBS[3]
+                    : INITIAL_HUBS[2];
+                const newUnit: RobotUnit = {
+                  id: newId,
+                  name: unitName,
+                  scale: "kecil",
+                  type: concept.robotType,
+                  hubId: hub.id,
+                  hubName: hub.name,
+                  zoneId: "Z-D",
+                  status: "aktif",
+                  x: 76 + (countSame % 3) * 5,
+                  y: 62 + (countSame % 3) * 6,
+                  targetX: 82,
+                  targetY: 76,
+                  headingDeg: 135,
+                  battery: 96,
+                  motorTempC: 36,
+                  lidarConfidence: 98,
+                  payloadKg: Math.round(concept.payloadKg * 0.5),
+                  maxPayloadKg: concept.payloadKg,
+                  speedMs: concept.id === "barista" ? 0.3 : 1.9,
+                  latencyMs: 14,
+                  riskScore: 10,
+                  cyclesCompleted: 1,
+                  activeTask:
+                    concept.id === "barista"
+                      ? "Meracik kopi gula aren & uji sanitasi pompa"
+                      : concept.id === "runner"
+                        ? "Antar pesanan meja & sapaan promo interaktif"
+                        : "Pemindaian daun bedengan & irigasi mikro",
+                  taskProgress: 20,
+                  anomalyTag: null,
+                  firmware: "Edge OS 1.0",
+                  tempHistory: [34, 34, 35, 35, 35, 36, 36],
+                  batteryHistory: [100, 99, 99, 98, 97, 97, 96],
+                  imageUrl: concept.imageUrl,
+                };
+                setRobots((prev) => [newUnit, ...prev]);
+                setSelectedRobotId(newUnit.id);
+                setActiveView("overview");
+                addAuditLog(
+                  `Konsep lokal diuji: ${concept.shortTitle}`,
+                  unitName,
+                  hub.name,
+                  "Operator",
+                );
+                showToast(
+                  `${unitName} (${concept.shortTitle}) berhasil ditambahkan dan siap dipantau di peta.`,
+                );
+              }}
+              onConsultConcept={(question: string) => {
+                setAssistantOpen(true);
+                void handleSendAssistantMessage(question);
+              }}
+            />
+          )}
+
+          {activeView === "sdgs" && (
+            <SdgsView
+              robots={robots}
+              hubs={INITIAL_HUBS}
+              missions={missions}
+              onConsultSdgs={(prompt: string) => {
+                setAssistantOpen(true);
+                void handleSendAssistantMessage(prompt);
+              }}
             />
           )}
         </main>

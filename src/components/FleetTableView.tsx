@@ -493,6 +493,9 @@ export function FleetTableView({
                   <option value="AGV Tow Tug">AGV Tow Tug</option>
                   <option value="Kurir Roda Mikro">Kurir Roda Mikro</option>
                   <option value="Bot Picking Rak">Bot Picking Rak</option>
+                  <option value="Robot Barista Kios">Robot Barista Kios</option>
+                  <option value="Table Runner UMKM">Table Runner UMKM</option>
+                  <option value="Rover Agritech">Rover Agritech</option>
                 </select>
               </div>
 

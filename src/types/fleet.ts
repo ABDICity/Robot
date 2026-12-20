@@ -5,7 +5,10 @@ export type RobotType =
   | "Forklift Otonom"
   | "AGV Tow Tug"
   | "Kurir Roda Mikro"
-  | "Bot Picking Rak";
+  | "Bot Picking Rak"
+  | "Robot Barista Kios"
+  | "Table Runner UMKM"
+  | "Rover Agritech";
 
 export type RobotStatus =
   | "aktif"
@@ -21,7 +24,9 @@ export type NavView =
   | "fleet"
   | "analytics"
   | "predictions"
-  | "operations";
+  | "operations"
+  | "blueprints"
+  | "sdgs";
 
 export type MitigationActionType =
   | "reroute_congestion"

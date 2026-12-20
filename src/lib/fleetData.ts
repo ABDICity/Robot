@@ -14,10 +14,16 @@ export const MEDIA_ASSETS = {
   autonomousForklift: "/src/assets/images/autonomous_forklift_1797771456950.jpg",
   operatorAvatar: "/src/assets/images/operator_avatar_1797771457134.jpg",
   assistantAvatar: "/src/assets/images/kinetika_assistant_robot_1797771841443.jpg",
+  baristaKios: "/src/assets/images/robot_barista_kios_1797807085045.jpg",
+  umkmRunner: "/src/assets/images/robot_umkm_runner_1797807086325.jpg",
+  agritechRover: "/src/assets/images/rover_agritech_kebun_1797807086451.jpg",
 };
 
 export function getImageForRobotType(type: RobotType): string {
   if (type === "Forklift Otonom") return MEDIA_ASSETS.autonomousForklift;
+  if (type === "Robot Barista Kios") return MEDIA_ASSETS.baristaKios;
+  if (type === "Table Runner UMKM") return MEDIA_ASSETS.umkmRunner;
+  if (type === "Rover Agritech") return MEDIA_ASSETS.agritechRover;
   if (type === "Kurir Roda Mikro" || type === "Bot Picking Rak") {
     return MEDIA_ASSETS.microDeliveryBot;
   }
@@ -736,3 +742,158 @@ export const PREDICTIVE_HORIZON_DATA = {
     { window: "Min", risiko: 25, batasAtas: 33, batasBawah: 18, throughput: 171, optimal: 175 },
   ],
 };
+
+export interface LocalRobotConcept {
+  id: "barista" | "runner" | "agritech";
+  goalKey: "revenue" | "engagement" | "impact";
+  title: string;
+  shortTitle: string;
+  robotType: RobotType;
+  defaultUnitName: string;
+  environment: string;
+  payloadKg: number;
+  imageUrl: string;
+  primaryFunction: string;
+  whyViral: string;
+  technicalChallenge: string;
+  localComponents: string[];
+  edgeCapability: string;
+  contentHook: string;
+  estimatedCapexJuta: number;
+  estimatedMonthlyOpexJuta: number;
+  estimatedDailyValueRibu: number;
+  recommendationNote: string;
+  promptQuestion: string;
+}
+
+export const INDONESIAN_ROBOT_CONCEPTS: LocalRobotConcept[] = [
+  {
+    id: "barista",
+    goalKey: "revenue",
+    title: "Robot Barista / Peracik Minuman Cerdas (Kios Mini)",
+    shortTitle: "Robot Barista Kios",
+    robotType: "Robot Barista Kios",
+    defaultUnitName: "KopiBot-01",
+    environment: "Kafe, pameran, perkantoran (ruang terkendali)",
+    payloadKg: 15,
+    imageUrl: MEDIA_ASSETS.baristaKios,
+    primaryFunction:
+      "Meracik kopi gula aren, es teh, atau matcha dengan takaran konsisten serta layar sapaan bahasa daerah.",
+    whyViral:
+      "Konten visual memuaskan (menuang, foaming, antrean rapi) sangat kuat untuk TikTok/Reels dan cepat menghasilkan penjualan langsung di kafe maupun acara.",
+    technicalChallenge:
+      "Sanitasi harian, kalibrasi pompa untuk cairan kental (gula aren/krimer), dan perawatan selang makanan.",
+    localComponents: [
+      "Pompa peristaltik food-grade lokal",
+      "Mikrokontroler ESP32 / PLC kompak",
+      "Layar sentuh IPS & load cell timbangan",
+      "Modul QRIS & printer struk termal",
+    ],
+    edgeCapability:
+      "Kalibrasi takaran, deteksi keberadaan gelas, dan antrean pesanan tetap berjalan offline saat koneksi cloud terputus.",
+    contentHook:
+      "Sudut kamera menghadap nosel tuang kaca akrilik dengan pencahayaan hangat agar aliran kopi gula aren terlihat jelas.",
+    estimatedCapexJuta: 48,
+    estimatedMonthlyOpexJuta: 4.5,
+    estimatedDailyValueRibu: 650,
+    recommendationNote:
+      "Pilihan tercepat balik modal karena bekerja di ruang terkendali dengan margin per cangkir yang jelas.",
+    promptQuestion:
+      "Berikan rencana implementasi praktis untuk Robot Barista Kios Mini (kopi gula aren) lengkap dengan kontrol sanitasi, fallback offline, dan integrasi telemetri ke Kinetika Cloud.",
+  },
+  {
+    id: "runner",
+    goalKey: "engagement",
+    title: "Robot Pendamping UMKM & Kasir Meja (Table Runner)",
+    shortTitle: "Table Runner UMKM",
+    robotType: "Table Runner UMKM",
+    defaultUnitName: "SajiBot-01",
+    environment: "Warung modern, kedai kopi, restoran keluarga",
+    payloadKg: 25,
+    imageUrl: MEDIA_ASSETS.umkmRunner,
+    primaryFunction:
+      "Mengantar pesanan ringan antar meja, memandu antrean, dan menyampaikan promo suara interaktif yang ramah.",
+    whyViral:
+      "Gabungan manfaat nyata bagi staf restoran dengan ekspresi wajah LED lokal yang mudah direkam, ramah, dan cepat menjadi perbincangan.",
+    technicalChallenge:
+      "Navigasi lantai tidak rata, ketahanan terhadap cipratan minuman, dan penghindaran rintangan dinamis pengunjung.",
+    localComponents: [
+      "Motor hub BLDC roda diferensial 24V",
+      "Baterai LiFePO4 tukar cepat (quick-swap)",
+      "Sensor ultrasonik + kamera kedalaman ringan",
+      "Panel visor LED ekspresi & tombol E-Stop",
+    ],
+    edgeCapability:
+      "Penghindaran tabrakan, pengereman darurat, dan batas area meja berjalan langsung di unit tanpa latensi cloud.",
+    contentHook:
+      "Ekspresi wajah LED responsif saat menyapa pengunjung atau mengucapkan terima kasih dengan logat lokal sopan.",
+    estimatedCapexJuta: 36,
+    estimatedMonthlyOpexJuta: 2.8,
+    estimatedDailyValueRibu: 420,
+    recommendationNote:
+      "Sangat cocok untuk meningkatkan pengalaman pelanggan UMKM dan daya tarik media sosial tempat makan.",
+    promptQuestion:
+      "Bagaimana strategi navigasi edge AI dan fail-safe terbaik agar Robot Table Runner UMKM aman beroperasi di kafe yang ramai dan berlantai tidak rata?",
+  },
+  {
+    id: "agritech",
+    goalKey: "impact",
+    title: "Rover Agritech Pemantau Hama & Irigasi Mikro",
+    shortTitle: "Rover Agritech",
+    robotType: "Rover Agritech",
+    defaultUnitName: "TaniRover-01",
+    environment: "Lahan hortikultura, greenhouse, kebun dataran tinggi",
+    payloadKg: 40,
+    imageUrl: MEDIA_ASSETS.agritechRover,
+    primaryFunction:
+      "Menyusuri bedengan kebun, memotret daun sakit dengan AI, lalu memberi peringatan dini dan penyemprotan titik presisi.",
+    whyViral:
+      "Membawa narasi dampak sosial yang kuat (teknologi nyata untuk petani lokal) dan sangat relevan dengan riset kampus, hibah, serta kompetisi robotika.",
+    technicalChallenge:
+      "Daya tahan baterai dan cuaca lembap, traksi jalur berlumpur, serta konektivitas seluler terbatas di tengah lahan.",
+    localComponents: [
+      "Rangka aluminium modular tahan percikan IP54",
+      "Ban karet profil dalam + penggerak 4WD",
+      "Panel surya kompak & baterai tukar cepat",
+      "Kamera makro daun + pompa semprot titik",
+    ],
+    edgeCapability:
+      "Deteksi visual bercak daun dan pencatatan koordinat GPS dilakukan lokal di rover; data disinkronkan saat kembali ke titik sinyal.",
+    contentHook:
+      "Rekaman pov lengan kamera pemindai daun saat pagi hari di antara bedengan hijau pegunungan.",
+    estimatedCapexJuta: 42,
+    estimatedMonthlyOpexJuta: 2.2,
+    estimatedDailyValueRibu: 350,
+    recommendationNote:
+      "Paling kuat untuk narasi dampak sosial, kolaborasi riset kampus-industri, serta program pendanaan atau hibah.",
+    promptQuestion:
+      "Susun arsitektur edge AI, manajemen daya surya/baterai, dan sinkronisasi data tertunda untuk Rover Agritech Pemantau Hama di lahan bersinyal lemah.",
+  },
+];
+
+export const BEST_PRACTICE_PILLARS = [
+  {
+    id: "modular",
+    title: "Modular & Mudah Diperbaiki",
+    summary:
+      "Gunakan komponen umum di pasar lokal—mikrokontroler standar, sensor kamera/jarak terjangkau, dan baterai tukar cepat—agar perawatan tidak bergantung pada suku cadang impor.",
+  },
+  {
+    id: "edge-fallback",
+    title: "AI di Tepi (Edge) & Fallback Jelas",
+    summary:
+      "Pemrosesan dasar seperti penghindaran tabrakan, batas area kerja, dan kalibrasi takaran wajib berjalan lokal sehingga robot tetap responsif meski sinyal cloud melemah.",
+  },
+  {
+    id: "ethics-failsafe",
+    title: "Identitas, Etika & Fail-Safe",
+    summary:
+      "Gunakan ekspresi dan sapaan suara yang sopan, batasi klaim kemampuan secara jujur, dan pasang tombol berhenti darurat fisik (E-Stop) sejak purwarupa pertama.",
+  },
+  {
+    id: "content-ready",
+    title: "Siap Konten Sejak Desain",
+    summary:
+      "Rancang sudut pandang kamera, aksen lampu hangat, dan gerakan mekanis yang bersih agar fungsi robot terbaca jelas di video pendek tanpa mengorbankan keandalan kerja.",
+  },
+];
