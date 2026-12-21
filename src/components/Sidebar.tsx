@@ -3,6 +3,7 @@ import {
   Activity,
   Bot,
   Compass,
+  Landmark,
   LayoutDashboard,
   Leaf,
   LineChart,
@@ -41,6 +42,7 @@ const NAV_ITEMS: Array<{
   { id: "operations", label: "Penugasan & Hub", icon: Route },
   { id: "blueprints", label: "Konsep Robot Lokal", icon: Compass },
   { id: "sdgs", label: "Dampak SDGs", icon: Leaf },
+  { id: "islamicity", label: "Islamicity Kaffah", icon: Landmark },
 ];
 
 export function Sidebar({

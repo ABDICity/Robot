@@ -21,6 +21,7 @@ import {
 import { AnalyticsView } from "./components/AnalyticsView";
 import { AudioAlertModal } from "./components/AudioAlertModal";
 import { FleetTableView } from "./components/FleetTableView";
+import { IslamicityView } from "./components/IslamicityView";
 import { LocalRobotsView } from "./components/LocalRobotsView";
 import { OperationsView } from "./components/OperationsView";
 import { PredictionsView } from "./components/PredictionsView";
@@ -84,6 +85,7 @@ const VIEW_TITLES: Record<NavView, string> = {
   operations: "Penugasan & Hub",
   blueprints: "Konsep Robot Lokal",
   sdgs: "Dampak SDGs",
+  islamicity: "Islamicity Kaffah",
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -830,6 +832,7 @@ export default function App() {
             "operations",
             "blueprints",
             "sdgs",
+            "islamicity",
           ].includes(action.view)
         ) {
           setActiveView(action.view);
@@ -1576,6 +1579,17 @@ export default function App() {
               hubs={INITIAL_HUBS}
               missions={missions}
               onConsultSdgs={(prompt: string) => {
+                setAssistantOpen(true);
+                void handleSendAssistantMessage(prompt);
+              }}
+            />
+          )}
+
+          {activeView === "islamicity" && (
+            <IslamicityView
+              robots={robots}
+              onNavigate={setActiveView}
+              onConsult={(prompt: string) => {
                 setAssistantOpen(true);
                 void handleSendAssistantMessage(prompt);
               }}

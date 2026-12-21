@@ -26,7 +26,8 @@ export type NavView =
   | "predictions"
   | "operations"
   | "blueprints"
-  | "sdgs";
+  | "sdgs"
+  | "islamicity";
 
 export type MitigationActionType =
   | "reroute_congestion"

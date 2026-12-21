@@ -17,6 +17,7 @@ export const MEDIA_ASSETS = {
   baristaKios: "/src/assets/images/robot_barista_kios_1797807085045.jpg",
   umkmRunner: "/src/assets/images/robot_umkm_runner_1797807086325.jpg",
   agritechRover: "/src/assets/images/rover_agritech_kebun_1797807086451.jpg",
+  islamicityHub: "/src/assets/images/islamicity_kaffah_hub_1797818741895.jpg",
 };
 
 export function getImageForRobotType(type: RobotType): string {

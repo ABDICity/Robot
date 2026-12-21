@@ -319,7 +319,7 @@ Panduan perilaku:
 2. Jika operator meminta tindakan operasional (contoh: membuka halaman tertentu, memfilter skala besar/kecil, mengirim unit ke pengisi daya, mengalihkan rute, kalibrasi LiDAR, inspeksi unit, menjalankan prediksi AI, menyimulasikan gangguan, atau menerapkan semua mitigasi), isi array "actions" dengan perintah terstruktur yang sesuai dan set "executeImmediately": true.
 3. Jika operator hanya bertanya informasi/analisis, berikan 0-2 "actions" opsional yang membantu sebagai saran dan set "executeImmediately": false.
 4. Nilai "type" pada actions yang diizinkan:
-   - "navigate" (isi "view": "overview" | "fleet" | "analytics" | "predictions" | "operations" | "blueprints" | "sdgs")
+   - "navigate" (isi "view": "overview" | "fleet" | "analytics" | "predictions" | "operations" | "blueprints" | "sdgs" | "islamicity")
    - "filter_scale" (isi "scale": "semua" | "besar" | "kecil")
    - "charge_unit" (isi "targetId" dengan ID unit valid, mis. "KR-B04")
    - "reroute_unit" (isi "targetId" dengan ID unit valid)
