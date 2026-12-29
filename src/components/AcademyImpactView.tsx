@@ -5,6 +5,8 @@ import {
   MessageSquare,
   Square,
 } from "lucide-react";
+import { CodersClubSection } from "./CodersClubSection";
+import { CorporateCommunitySection } from "./CorporateCommunitySection";
 import { CreationLabSection } from "./CreationLabSection";
 import { MEDIA_ASSETS } from "../lib/fleetData";
 import type { NavView, RobotUnit } from "../types/fleet";
@@ -405,6 +407,16 @@ export function AcademyImpactView({
 
       {/* Future Creators Lab: Creation is the goal, technology is the tool */}
       <CreationLabSection onNavigate={onNavigate} onConsult={onConsult} />
+
+      {/* Coders Club: A club, not a course */}
+      <CodersClubSection onNavigate={onNavigate} onConsult={onConsult} />
+
+      {/* The Community for Corporates: Improve business performance during holiday periods */}
+      <CorporateCommunitySection
+        robots={robots}
+        onNavigate={onNavigate}
+        onConsult={onConsult}
+      />
 
       {/* Interactive Mentorship Tracks */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
