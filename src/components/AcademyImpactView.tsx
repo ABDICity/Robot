@@ -346,7 +346,7 @@ export function AcademyImpactView({
             className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white leading-tight"
             style={{ textWrap: "balance" }}
           >
-            Guide the next generation and build a business that matters.
+            Bimbing generasi penerus dan bangun usaha yang bermakna.
           </h1>
           <p className="text-sm text-slate-200 leading-relaxed max-w-2xl">
             Ruang belajar terstruktur untuk mendampingi talenta muda menguasai robotika yang aman dan beretika, sekaligus merancang unit usaha mandiri yang memberi manfaat sosial nyata serta berkelanjutan.

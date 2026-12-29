@@ -48,33 +48,33 @@ const STORAGE_KEY_CLUB_SESSIONS = "kinetika_club_sessions_v1";
 const CLUB_PILLARS = [
   {
     code: "01",
-    title: "A club, not a course",
-    body: "Like learning an instrument or a sport, technology takes regular practice—fresh challenges and weekly 1–2 hour after-school sessions build lasting skill.",
+    title: "SantriCity Club, bukan sekadar kursus",
+    body: "Seperti belajar alat musik atau olahraga, menguasai teknologi butuh latihan rutin—tantangan baru dan sesi sepulang sekolah 1–2 jam per minggu membentuk keterampilan jangka panjang.",
   },
   {
     code: "02",
-    title: "Self-paced training",
-    body: "No one is rushed through fixed instructions or left behind. Coders collaborate with peers or grow independently alongside supportive coaches.",
+    title: "Latihan sesuai tempo sendiri",
+    body: "Tidak ada yang diburu-buru mengikuti instruksi kaku atau tertinggal di belakang. Peserta dapat berkolaborasi bersama teman atau maju mandiri dengan bimbingan pelatih profesional.",
   },
   {
     code: "03",
-    title: "Continual improvement",
-    body: "There are no shortcuts. Completing real achievements rewards progress and unlocks harder, more exciting challenges step by step.",
+    title: "Peningkatan berkelanjutan",
+    body: "Tidak ada jalan pintas dalam menjelajahi teknologi. Setiap pencapaian yang diselesaikan memberi penghargaan dan membuka tantangan yang lebih menantang.",
   },
   {
     code: "04",
-    title: "Achieve mastery",
-    body: "Whether it takes one year or three, coders progress toward building apps, websites, electronics, and custom robots they are proud of.",
+    title: "Meraih penguasaan penuh",
+    body: "Entah dalam satu tahun atau tiga tahun, anak dan remaja dapat tumbuh menjadi perancang aplikasi, situs web, elektronika, hingga robotika karya sendiri.",
   },
 ];
 
 const TRACK_OPTIONS: Array<{ id: ClubTrack; label: string }> = [
-  { id: "all", label: "All Paths" },
-  { id: "games", label: "Game Coding" },
-  { id: "web", label: "Web Dev" },
-  { id: "apps", label: "App Design" },
-  { id: "print3d", label: "3D Printing" },
-  { id: "robotics", label: "Robotics" },
+  { id: "all", label: "Semua Jalur" },
+  { id: "games", label: "Koding Gim" },
+  { id: "web", label: "Pengembangan Web" },
+  { id: "apps", label: "Desain Aplikasi" },
+  { id: "print3d", label: "Cetak 3D" },
+  { id: "robotics", label: "Robotika" },
 ];
 
 const CLUB_CHALLENGES: ClubChallenge[] = [
@@ -82,100 +82,100 @@ const CLUB_CHALLENGES: ClubChallenge[] = [
     id: "ch-hello",
     levelReq: 1,
     track: "games",
-    trackLabel: "Game Coding",
-    title: 'Print "Hello World" & customize your first sprite',
-    goal: "Change message text, score counter, and trigger sound on click.",
+    trackLabel: "Koding Gim",
+    title: 'Cetak "Halo Dunia" & ubah karakter pertamamu',
+    goal: "Modifikasi teks pesan, penghitung skor, dan suara saat tombol diklik.",
     xp: 100,
   },
   {
     id: "ch-web-card",
     levelReq: 1,
     track: "web",
-    trackLabel: "Web Dev",
-    title: "Build a personal creator profile page",
-    goal: "Structure headings, colors, and a link to your favourite project.",
+    trackLabel: "Pengembangan Web",
+    title: "Buat halaman profil kreator pribadi",
+    goal: "Susun judul, warna, dan tautan menuju proyek favoritmu.",
     xp: 100,
   },
   {
     id: "ch-game-loop",
     levelReq: 2,
     track: "games",
-    trackLabel: "Game Coding",
-    title: "Design a mini obstacle-dodge game",
-    goal: "Add movement controls, collision detection, and a high-score tracker.",
+    trackLabel: "Koding Gim",
+    title: "Rancang gim mini penghindar rintangan",
+    goal: "Tambahkan kontrol gerak, deteksi tabrakan, dan papan skor tertinggi.",
     xp: 150,
   },
   {
     id: "ch-app-proto",
     levelReq: 2,
     track: "apps",
-    trackLabel: "App Design",
-    title: "Prototype a helpful daily checklist app",
-    goal: "Sketch screens on paper, then wire interactive buttons and feedback.",
+    trackLabel: "Desain Aplikasi",
+    title: "Buat purwarupa aplikasi daftar tugas harian",
+    goal: "Gambar sketsa layar di kertas lalu hubungkan tombol interaktif.",
     xp: 150,
   },
   {
     id: "ch-3d-keychain",
     levelReq: 2,
     track: "print3d",
-    trackLabel: "3D Printing",
-    title: "Model & slice a custom 3D-printed bracket",
-    goal: "Measure accurately in millimetres before printing your first part.",
+    trackLabel: "Cetak 3D",
+    title: "Modelkan & cetak dudukan komponen 3D sederhana",
+    goal: "Ukur dimensi dalam milimeter secara presisi sebelum proses cetak.",
     xp: 150,
   },
   {
     id: "ch-robo-guard",
     levelReq: 2,
     track: "robotics",
-    trackLabel: "Robotics",
-    title: "Write a live battery guard rule in Coding Studio",
-    goal: "Simulate safe charging thresholds without interrupting active tasks.",
+    trackLabel: "Robotika",
+    title: "Tulis aturan penjaga baterai di Coding Studio",
+    goal: "Simulasikan ambang pengisian aman tanpa mengganggu tugas aktif.",
     xp: 175,
   },
   {
     id: "ch-web-live",
     levelReq: 3,
     track: "web",
-    trackLabel: "Web Dev",
-    title: "Publish a responsive multi-section club website",
-    goal: "Include mobile layout, accessible contrast, and dark mode toggle.",
+    trackLabel: "Pengembangan Web",
+    title: "Publikasikan situs web klub yang responsif",
+    goal: "Sertakan tampilan ponsel, kontras ramah mata, dan mode gelap.",
     xp: 200,
   },
   {
     id: "ch-3d-chassis",
     levelReq: 3,
     track: "print3d",
-    trackLabel: "3D Printing",
-    title: "Design a modular 3D-printed robot sensor mount",
-    goal: "Fit ultrasonic/camera housing cleanly with screw tolerances.",
+    trackLabel: "Cetak 3D",
+    title: "Rancang rumah sensor robot modular cetak 3D",
+    goal: "Sesuaikan ruang sensor ultrasonik/kamera dengan toleransi baut rapi.",
     xp: 225,
   },
   {
     id: "ch-app-ship",
     levelReq: 4,
     track: "apps",
-    trackLabel: "App Design",
-    title: "Ship a polished game or utility app build",
-    goal: "Test with peers, fix bugs, and write clear instructions for users.",
+    trackLabel: "Desain Aplikasi",
+    title: "Rilis gim atau aplikasi utilitas siap pakai",
+    goal: "Uji bersama teman, perbaiki bug, dan tulis panduan singkat pengguna.",
     xp: 250,
   },
   {
     id: "ch-robo-esp32",
     levelReq: 4,
     track: "robotics",
-    trackLabel: "Robotics",
-    title: "Deploy an E-Stop protected MicroPython robot",
-    goal: "Combine 3D-printed parts, ultrasonic safety stops, and live telemetry.",
+    trackLabel: "Robotika",
+    title: "Jalankan robot MicroPython dengan pengaman E-Stop",
+    goal: "Gabungkan rangka cetak 3D, sensor jarak aman, dan telemetri langsung.",
     xp: 300,
   },
 ];
 
 const LEVEL_THRESHOLDS = [
-  { level: 1, title: "Explorer", minXp: 0, maxXp: 200 },
-  { level: 2, title: "Builder", minXp: 200, maxXp: 500 },
-  { level: 3, title: "Maker", minXp: 500, maxXp: 900 },
-  { level: 4, title: "Engineer", minXp: 900, maxXp: 1400 },
-  { level: 5, title: "Master", minXp: 1400, maxXp: 1800 },
+  { level: 1, title: "Penjelajah", minXp: 0, maxXp: 200 },
+  { level: 2, title: "Perakit", minXp: 200, maxXp: 500 },
+  { level: 3, title: "Pembuat", minXp: 500, maxXp: 900 },
+  { level: 4, title: "Insinyur Muda", minXp: 900, maxXp: 1400 },
+  { level: 5, title: "Maestro", minXp: 1400, maxXp: 1800 },
 ];
 
 export function CodersClubSection({
@@ -202,10 +202,10 @@ export function CodersClubSection({
         : [
             {
               id: "sess-1",
-              date: "This week",
+              date: "Minggu ini",
               track: "robotics",
               durationHrs: 1.5,
-              note: "Tested battery guard script and E-Stop logic with peers.",
+              note: "Menguji skrip penjaga baterai dan logika E-Stop bersama teman.",
             },
           ];
     } catch {
@@ -289,42 +289,42 @@ export function CodersClubSection({
     () => [
       {
         id: "a-spark",
-        title: "First Spark",
-        desc: "Complete your first challenge",
+        title: "Percikan Pertama",
+        desc: "Selesaikan tantangan pertamamu",
         unlocked: doneIds.length >= 1,
       },
       {
         id: "a-climb",
-        title: "Self-Paced Climber",
-        desc: "Reach Level 2 (Builder)",
+        title: "Pendaki Mandiri",
+        desc: "Capai Level 2 (Perakit)",
         unlocked: currentTier.level >= 2,
       },
       {
         id: "a-multi",
-        title: "Multi-Path Explorer",
-        desc: "Progress across 3+ tech paths",
+        title: "Penjelajah Lintas Jalur",
+        desc: "Berkembang di 3+ bidang teknologi",
         unlocked: distinctTracksTouched >= 3,
       },
       {
         id: "a-3d",
-        title: "Hardware & 3D Maker",
-        desc: "Complete a 3D Printing challenge",
+        title: "Pembuat Perangkat 3D",
+        desc: "Tuntaskan tantangan Cetak 3D",
         unlocked:
           doneIds.includes("ch-3d-keychain") ||
           doneIds.includes("ch-3d-chassis"),
       },
       {
         id: "a-robo",
-        title: "Robotics Creator",
-        desc: "Complete a Robotics challenge",
+        title: "Kreator Robotika",
+        desc: "Tuntaskan tantangan Robotika",
         unlocked:
           doneIds.includes("ch-robo-guard") ||
           doneIds.includes("ch-robo-esp32"),
       },
       {
         id: "a-mastery",
-        title: "Path to Mastery",
-        desc: "Reach Level 4 (Engineer) or higher",
+        title: "Menuju Penguasaan",
+        desc: "Capai Level 4 (Insinyur Muda) atau lebih",
         unlocked: currentTier.level >= 4,
       },
     ],
@@ -341,10 +341,12 @@ export function CodersClubSection({
 
   function handleLogSession(e: React.FormEvent) {
     e.preventDefault();
-    const label = new Date().toLocaleDateString("en-AU", {
+    const label = new Date().toLocaleDateString("id-ID", {
       day: "numeric",
       month: "short",
     });
+    const trackName =
+      TRACK_OPTIONS.find((t) => t.id === newTrack)?.label || newTrack;
     const entry: ClubSessionLog = {
       id: `sess-${Date.now()}`,
       date: label,
@@ -352,7 +354,7 @@ export function CodersClubSection({
       durationHrs: newDuration,
       note:
         newNote.trim() ||
-        `Weekly ${newDuration} hr practice session (${newTrack}).`,
+        `Sesi latihan mingguan ${newDuration} jam (${trackName}).`,
     };
     setSessions((prev) => [entry, ...prev].slice(0, 12));
     setNewNote("");
@@ -364,16 +366,16 @@ export function CodersClubSection({
       <div className="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <p className="text-xs font-medium text-blue-700 dark:text-blue-400 tracking-wide">
-            Weekly After-School Club · 1–2 Hours · Ages Kids & Teens
+            SantriCity Club · Sesi Mingguan Sepulang Sekolah 1–2 Jam · Anak & Remaja
           </p>
           <h2
             className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-tight"
             style={{ textWrap: "balance" }}
           >
-            A club, not a course
+            SantriCity Club, bukan sekadar kursus
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Learning about technology isn’t achieved in a day—it’s more like learning an instrument or a sport. Explore Game Coding, Website Development, 3D Printing, Robotics, and App Design at your own pace with supportive coaches and peers.
+            Belajar teknologi tidak tercapai dalam sehari—lebih mirip mempelajari alat musik atau olahraga. Jelajahi Koding Gim, Pengembangan Web, Cetak 3D, Robotika, dan Desain Aplikasi sesuai minatmu bersama pelatih profesional dan teman sebaya.
           </p>
         </div>
 
@@ -382,7 +384,7 @@ export function CodersClubSection({
           <div className="flex items-baseline justify-between gap-2">
             <div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Current Club Level
+                Level SantriCity Club Saat Ini
               </p>
               <p className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
                 Level {currentTier.level} · {currentTier.title}
@@ -400,10 +402,10 @@ export function CodersClubSection({
           </div>
           <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             <span>
-              {unlockedCount}/{achievements.length} achievements
+              {unlockedCount}/{achievements.length} pencapaian
             </span>
             <span>
-              {sessions.length} sessions ({totalHours} hrs)
+              {sessions.length} sesi ({totalHours} jam)
             </span>
           </div>
         </div>
@@ -433,10 +435,10 @@ export function CodersClubSection({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                Level Up — Choose Your Own Path
+                Naik Level — Pilih Jalurmu Sendiri
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Go from “Hello World” to shipping apps or building a 3D-printed robot.
+                Berangkat dari “Halo Dunia” hingga merilis aplikasi atau merakit robot dari komponen cetak 3D.
               </p>
             </div>
             <button
@@ -445,7 +447,7 @@ export function CodersClubSection({
               className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
             >
               <Code2 className="h-3.5 w-3.5" />
-              Open Coding Studio
+              Buka Coding Studio
             </button>
           </div>
 
@@ -506,8 +508,8 @@ export function CodersClubSection({
                         {ch.goal}
                       </p>
                       <p className="text-[11px] text-slate-400 mt-1">
-                        {ch.trackLabel} · Suggested Lv. {ch.levelReq}
-                        {!unlocked ? " (stretch goal)" : ""}
+                        {ch.trackLabel} · Rekomendasi Lv. {ch.levelReq}
+                        {!unlocked ? " (tantangan lanjutan)" : ""}
                       </p>
                     </div>
                   </div>
@@ -528,7 +530,7 @@ export function CodersClubSection({
               <div className="flex items-center gap-2">
                 <Trophy className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                 <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Earn Achievements
+                  Raih Pencapaian
                 </h3>
               </div>
               <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
@@ -567,10 +569,10 @@ export function CodersClubSection({
           <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
             <div>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                Keep Training — Weekly Sessions
+                Terus Berlatih — Sesi Mingguan
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Log 1–2 hour after-school club sessions to build steady mastery.
+                Catat sesi klub 1–2 jam sepulang sekolah untuk menjaga konsistensi belajar.
               </p>
             </div>
 
@@ -581,7 +583,7 @@ export function CodersClubSection({
                   onChange={(e) =>
                     setNewTrack(e.target.value as Exclude<ClubTrack, "all">)
                   }
-                  aria-label="Session focus track"
+                  aria-label="Bidang fokus sesi"
                   className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 >
                   {TRACK_OPTIONS.filter((t) => t.id !== "all").map((t) => (
@@ -595,12 +597,12 @@ export function CodersClubSection({
                   onChange={(e) =>
                     setNewDuration(Number(e.target.value) as 1 | 1.5 | 2)
                   }
-                  aria-label="Session duration"
+                  aria-label="Durasi sesi"
                   className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 >
-                  <option value={1}>1 hour</option>
-                  <option value={1.5}>1.5 hours</option>
-                  <option value={2}>2 hours</option>
+                  <option value={1}>1 jam</option>
+                  <option value={1.5}>1,5 jam</option>
+                  <option value={2}>2 jam</option>
                 </select>
               </div>
               <div className="flex gap-2">
@@ -608,7 +610,7 @@ export function CodersClubSection({
                   type="text"
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
-                  placeholder="What did you build or practice today?"
+                  placeholder="Apa yang berhasil dibuat atau dilatih hari ini?"
                   className="flex-1 min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 <button
@@ -616,7 +618,7 @@ export function CodersClubSection({
                   className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-3 py-2 text-xs font-medium text-white shrink-0"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  Log
+                  Catat
                 </button>
               </div>
             </form>
@@ -624,7 +626,7 @@ export function CodersClubSection({
             <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden max-h-[180px] overflow-y-auto">
               {sessions.length === 0 ? (
                 <p className="p-3 text-xs text-slate-400">
-                  No weekly sessions logged yet.
+                  Belum ada sesi mingguan yang dicatat.
                 </p>
               ) : (
                 sessions.map((s) => (
@@ -634,7 +636,7 @@ export function CodersClubSection({
                   >
                     <div className="min-w-0">
                       <p className="font-medium text-slate-800 dark:text-slate-200">
-                        {s.date} · {s.durationHrs} hr ·{" "}
+                        {s.date} · {String(s.durationHrs).replace(".", ",")} jam ·{" "}
                         {TRACK_OPTIONS.find((t) => t.id === s.track)?.label}
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
@@ -643,7 +645,7 @@ export function CodersClubSection({
                     </div>
                     <button
                       type="button"
-                      aria-label="Remove session log"
+                      aria-label="Hapus catatan sesi"
                       onClick={() =>
                         setSessions((prev) => prev.filter((x) => x.id !== s.id))
                       }
@@ -660,13 +662,17 @@ export function CodersClubSection({
               type="button"
               onClick={() =>
                 onConsult(
-                  `Act as a supportive Coders Club Coach. My coder is currently Level ${currentTier.level} (${currentTier.title}, ${totalXp} XP) and interested in "${selectedTrack === "all" ? "Game Coding, Web Dev, 3D Printing, Robotics, and App Design" : selectedTrack}". Suggest one fun, self-paced 1.5-hour weekly club challenge and the next achievement to aim for.`,
+                  `Berperanlah sebagai Pelatih SantriCity Club yang ramah. Peserta saat ini berada di Level ${currentTier.level} (${currentTier.title}, ${totalXp} XP) dengan minat pada "${
+                    selectedTrack === "all"
+                      ? "Koding Gim, Pengembangan Web, Cetak 3D, Robotika, dan Desain Aplikasi"
+                      : TRACK_OPTIONS.find((t) => t.id === selectedTrack)?.label
+                  }". Sarankan satu tantangan mandiri berdurasi 1,5 jam untuk sesi SantriCity Club minggu ini dan pencapaian berikutnya yang layak ditargetkan.`,
                 )
               }
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-slate-100 transition-colors"
             >
               <MessageSquare className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" />
-              Ask Club Coach AI for next challenge
+              Minta tantangan berikutnya dari Pelatih AI
               <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
             </button>
           </div>

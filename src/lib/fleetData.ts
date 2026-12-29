@@ -19,7 +19,7 @@ export const MEDIA_ASSETS = {
   agritechRover: "/src/assets/images/rover_agritech_kebun_1797807086451.jpg",
   islamicityHub: "/src/assets/images/islamicity_kaffah_hub_1797818741895.jpg",
   academyMentors: "/src/assets/images/academy_mentors_hijab_1798536867885.jpg",
-  kidsCreatorLab: "/src/assets/images/kids_creator_lab_1798536640921.jpg",
+  kidsCreatorLab: "/src/assets/images/kids_creator_indonesia_1798543729348.jpg",
 };
 
 export function getImageForRobotType(type: RobotType): string {

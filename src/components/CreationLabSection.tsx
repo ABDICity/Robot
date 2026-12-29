@@ -19,74 +19,74 @@ const STORAGE_KEY_CREATOR_MISSIONS = "kinetika_creator_missions_v1";
 const SHIFT_HABITS = [
   {
     id: "games",
-    consumer: "Playing a digital game",
-    creator: "Designing the rules, scoring, and obstacle logic",
-    prompt: "Start by changing one threshold rule in Coding It Yourself.",
+    consumer: "Sekadar memainkan gim digital",
+    creator: "Merancang aturan main, skor, dan logika rintangan sendiri",
+    prompt: "Mulai dengan mengubah satu ambang aturan di Coding It Yourself.",
   },
   {
     id: "videos",
-    consumer: "Watching a robot video clip",
-    creator: "Programming how a robot steers, stops, and stays safe",
-    prompt: "Test the MicroPython E-Stop and ultrasonic sensor template.",
+    consumer: "Hanya menonton video robot di media sosial",
+    creator: "Memprogram cara robot berbelok, berhenti, dan menjaga keselamatan",
+    prompt: "Uji template tombol E-Stop dan sensor ultrasonik MicroPython.",
   },
   {
     id: "apps",
-    consumer: "Scrolling everyday apps passively",
-    creator: "Building a small tool that helps family, school, or community",
-    prompt: "Write a battery guard rule that prevents downtime automatically.",
+    consumer: "Menggulir aplikasi sehari-hari secara pasif",
+    creator: "Membuat alat sederhana yang membantu keluarga, sekolah, atau warga",
+    prompt: "Tulis aturan penjaga baterai agar armada terhindar dari henti mendadak.",
   },
   {
     id: "defaults",
-    consumer: "Accepting defaults without questioning",
-    creator: "Auditing fairness, privacy, energy use, and safety first",
-    prompt: "Inspect fleet risk metrics and download a daily audit report.",
+    consumer: "Menerima pengaturan bawaan tanpa bertanya",
+    creator: "Menguji keadilan, privasi, hemat energi, dan keselamatan sejak awal",
+    prompt: "Periksa metrik risiko armada dan unduh laporan audit harian.",
   },
 ];
 
 const CAREER_BRIDGES = [
   {
     id: "health",
-    field: "Health & Care",
-    title: "Compassionate Assistive Tools",
+    field: "Kesehatan & Kepedulian",
+    title: "Alat Bantu yang Manusiawi",
     example:
-      "Future nurses, therapists, and doctors who understand sensors and automation can design safer clinic runners and reminder tools.",
+      "Calon dokter, perawat, dan terapis yang memahami sensor serta otomasi dapat merancang pengantar obat dan alat pengingat yang lebih aman.",
   },
   {
     id: "earth",
-    field: "Environment & Farming",
-    title: "Smarter Water & Crop Stewardship",
+    field: "Lingkungan & Pertanian",
+    title: "Pengelolaan Air & Pangan Cerdas",
     example:
-      "Future ecologists and growers can pair tiny cameras and rovers to spot plant stress early and protect local soil and water.",
+      "Calon pegiat lingkungan dan petani modern dapat memadukan kamera mini serta rover untuk mengenali gangguan tanaman lebih dini.",
   },
   {
     id: "creative",
-    field: "Arts, Design & Business",
-    title: "Inventive Products & Storytelling",
+    field: "Seni, Desain & Bisnis",
+    title: "Produk Inovatif & Kewirausahaan",
     example:
-      "Future designers, educators, and founders who think creatively with technology turn bold ideas into useful, trustworthy ventures.",
+      "Calon desainer, pendidik, dan wirausahawan yang kreatif dengan teknologi mampu mengubah gagasan berani menjadi usaha yang tepercaya.",
   },
 ];
 
 const CREATOR_MISSIONS = [
   {
     id: "cm-sketch",
-    title: "Sketch a helpful robot for your home or school",
-    detail: "Decide what problem it solves and draw its emergency stop button.",
+    title: "Gambar sketsa robot penolong untuk rumah atau sekolah",
+    detail: "Tentukan masalah yang dibantu dan letakkan tombol berhenti darurat (E-Stop).",
   },
   {
     id: "cm-code",
-    title: "Change one rule in Coding It Yourself",
-    detail: "Adjust a battery or temperature limit and run Simulation safely.",
+    title: "Ubah satu aturan di Coding It Yourself",
+    detail: "Sesuaikan batas baterai atau suhu lalu jalankan mode Simulasi dengan aman.",
   },
   {
     id: "cm-explain",
-    title: "Teach someone else how your code works",
-    detail: "Use plain words to explain inputs, decisions, and safety checks.",
+    title: "Ceritakan cara kerja kodemu kepada orang lain",
+    detail: "Jelaskan input, logika keputusan, dan pengaman dengan bahasa sederhana.",
   },
   {
     id: "cm-share",
-    title: "Measure one real improvement",
-    detail: "Check energy saved, fewer stops, or time returned to people.",
+    title: "Ukur satu perbaikan nyata",
+    detail: "Perhatikan penghematan energi, berkurangnya hambatan, atau waktu yang terbantu.",
   },
 ];
 
@@ -130,19 +130,19 @@ export function CreationLabSection({
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 dark:border-slate-800">
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
           <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 tracking-wide">
-            Future Creators Lab · From Consumer to Creator
+            Lab Kreator Masa Depan · Dari Konsumen Menjadi Pencipta
           </p>
           <h2
             className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-tight"
             style={{ textWrap: "balance" }}
           >
-            Creation is the goal, technology is the tool
+            Kreasi adalah tujuannya, teknologi adalah alatnya
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            Technology is the digital playground of children today. Almost every child has access to a digital device, but we want Australian kids to be able to create technology, not just consume it.
+            Teknologi adalah ruang bermain digital anak-anak masa kini. Hampir setiap anak sudah memiliki akses ke perangkat digital, tetapi kami ingin anak-anak Indonesia mampu menciptakan teknologi, bukan sekadar mengonsumsinya.
           </p>
           <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl">
-            We believe all Australian children will benefit from learning these skills. Employers of the future will require their employees to be creative and clever with technology, regardless of the career path they pursue.
+            Kami percaya seluruh anak Indonesia akan mendapatkan manfaat besar dari keterampilan ini. Dunia kerja masa depan membutuhkan generasi yang kreatif, cermat, dan bijak memanfaatkan teknologi, apa pun jalur karier yang mereka pilih.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -152,19 +152,19 @@ export function CreationLabSection({
               className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-4 py-2 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
             >
               <Code2 className="h-3.5 w-3.5" />
-              Open Coding It Yourself
+              Buka Coding It Yourself
             </button>
             <button
               type="button"
               onClick={() =>
                 onConsult(
-                  "Design a fun 30-minute hands-on robotics and coding challenge for Australian kids aged 9-12 using Kinetika Cloud's philosophy 'Creation is the goal, technology is the tool', turning them from passive consumers into confident creators.",
+                  "Rancang tantangan robotika dan koding interaktif selama 30 menit untuk anak-anak Indonesia usia 9–12 tahun dengan prinsip 'Kreasi adalah tujuannya, teknologi adalah alatnya', agar mereka beralih dari konsumen pasif menjadi pencipta teknologi yang percaya diri.",
                 )
               }
               className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
             >
               <MessageSquare className="h-3.5 w-3.5" />
-              Generate a kid challenge with AI
+              Buat tantangan anak dengan AI
             </button>
           </div>
         </div>
@@ -173,14 +173,14 @@ export function CreationLabSection({
           {!imgFailed ? (
             <img
               src={MEDIA_ASSETS.kidsCreatorLab}
-              alt="Smiling Australian primary school children collaborating to build and program a modular robot in a sunlit makerspace"
+              alt="Anak-anak sekolah Indonesia yang ceria bekerja sama merakit dan memprogram robot modular di ruang belajar terang"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
               className="h-full w-full object-cover object-center"
             />
           ) : (
             <div className="h-full w-full flex items-center justify-center p-6 text-xs text-slate-500">
-              Young creators robotics workshop
+              Ruang belajar kreator muda
             </div>
           )}
         </div>
@@ -192,17 +192,17 @@ export function CreationLabSection({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                Shifting the Digital Playground Mindset
+                Mengubah Pola Pikir Ruang Bermain Digital
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Toggle between passive consumption and active creation habits.
+                Bandingkan kebiasaan konsumsi pasif dengan kebiasaan berkreasi aktif.
               </p>
             </div>
             <div className="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
               {(
                 [
-                  { id: "consumer", label: "Consumer" },
-                  { id: "creator", label: "Creator" },
+                  { id: "consumer", label: "Konsumen" },
+                  { id: "creator", label: "Kreator" },
                 ] as const
               ).map((opt) => (
                 <button
@@ -240,7 +240,7 @@ export function CreationLabSection({
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
                     {mindsetMode === "creator"
                       ? habit.prompt
-                      : `Upgrade to Creator: ${habit.creator}.`}
+                      : `Naik tingkat menjadi Kreator: ${habit.creator}.`}
                   </p>
                 </div>
               </div>
@@ -274,10 +274,10 @@ export function CreationLabSection({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                  First Creator Checklist
+                  Daftar Misi Kreator Pertama
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Four small steps to build creative confidence with tech.
+                  Empat langkah sederhana membangun kepercayaan diri berkarya dengan teknologi.
                 </p>
               </div>
               <span className="font-mono text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
@@ -325,7 +325,7 @@ export function CreationLabSection({
             onClick={() => onNavigate("coding")}
             className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 px-4 py-2.5 text-xs font-medium text-slate-800 dark:text-slate-100 transition-colors"
           >
-            Try your first creator script
+            Coba skrip kreator pertamamu
             <ArrowRight className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" />
           </button>
         </div>

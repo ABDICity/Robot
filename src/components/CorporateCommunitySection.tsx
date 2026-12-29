@@ -19,56 +19,56 @@ const STORAGE_KEY_CORP_CHECKS = "kinetika_corp_holiday_checks_v1";
 const VALUE_PILLARS = [
   {
     code: "01",
-    title: "Keep teams focused during school breaks",
-    desc: "Employees’ children join structured holiday coding and robotics club days so working parents stay calm, present, and productive during peak business periods.",
+    title: "Menjaga fokus tim selama masa liburan",
+    desc: "Anak-anak karyawan mengikuti sesi klub koding dan robotika yang aman saat libur sekolah, sehingga orang tua yang bekerja tetap tenang, hadir penuh, dan produktif.",
   },
   {
     code: "02",
-    title: "Turn CSR into measurable future skills",
-    desc: "Fund hands-on Game Coding, Web Dev, 3D Printing, and Robotics access for both employees’ families and underserved youth in your local community.",
+    title: "Ubah program CSR menjadi keahlian nyata",
+    desc: "Dukung akses belajar Koding Gim, Pengembangan Web, Cetak 3D, dan Robotika bagi keluarga karyawan sekaligus generasi muda di komunitas sekitar.",
   },
   {
     code: "03",
-    title: "Sustain peak holiday SLA & morale",
-    desc: "Combine human care with autonomous fleet automation—reducing seasonal burnout, overtime stress, and operational bottlenecks across hubs.",
+    title: "Jaga SLA & semangat tim di musim puncak",
+    desc: "Padukan kepedulian manusia dengan kesiapan armada otonom guna menekan kelelahan, lembur berlebih, dan hambatan operasional di periode libur.",
   },
 ];
 
 const PARTNERSHIP_TIERS = [
   {
     id: "starter",
-    name: "Team Partner",
-    fit: "Up to 25 employee families",
+    name: "Mitra Tim",
+    fit: "Hingga 25 keluarga karyawan",
     summary:
-      "Reserved seats across school-holiday club days plus quarterly parent progress summaries.",
+      "Kuota kursi khusus selama libur sekolah dilengkapi ringkasan perkembangan anak setiap kuartal.",
     includes: [
-      "1–2 hr weekly & holiday club access",
-      "Coach-guided peer project tracks",
-      "Quarterly family engagement report",
+      "Akses klub mingguan & liburan 1–2 jam",
+      "Pendampingan proyek bersama pelatih",
+      "Laporan keterlibatan keluarga tiap kuartal",
     ],
   },
   {
     id: "performance",
-    name: "Holiday Performance Partner",
-    fit: "25–150 employee families",
+    name: "Mitra Kinerja Liburan",
+    fit: "25–150 keluarga karyawan",
     summary:
-      "Full holiday continuity program tailored around peak logistics, retail, or year-end cycles.",
+      "Program keberlanjutan operasional penuh yang diselaraskan dengan siklus puncak logistik atau akhir tahun.",
     includes: [
-      "Priority holiday-week club scheduling",
-      "Dedicated corporate family showcase day",
-      "HR attendance & morale impact digest",
+      "Jadwal prioritas saat pekan liburan sibuk",
+      "Hari pameran karya keluarga perusahaan",
+      "Ringkasan dampak kehadiran & fokus HR",
     ],
   },
   {
     id: "community",
-    name: "Community Impact Leader",
-    fit: "150+ employees & regional hubs",
+    name: "Pemimpin Dampak Komunitas",
+    fit: "150+ karyawan & hub regional",
     summary:
-      "Co-branded innovation club connecting corporate mentors, fleet tech, and sponsored local youth.",
+      "Klub inovasi kolaboratif yang menghubungkan mentor perusahaan, teknologi armada, dan beasiswa pelajar lokal.",
     includes: [
-      "Matched scholarships for local students",
-      "On-site robotics demo & mentor volunteering",
-      "Annual SDGs & governance impact dossier",
+      "Skema beasiswa pendamping bagi siswa sekitar",
+      "Demo robotika di lokasi & relawan mentor",
+      "Laporan tahunan dampak SDGs & tata kelola",
     ],
   },
 ];
@@ -76,23 +76,23 @@ const PARTNERSHIP_TIERS = [
 const HOLIDAY_CHECKLIST = [
   {
     id: "hc-calendar",
-    title: "Align club calendar with peak holiday & school-break weeks",
-    detail: "Publish dates early so working parents can plan shifts confidently.",
+    title: "Selaraskan jadwal klub dengan kalender libur sekolah & musim puncak",
+    detail: "Umumkan tanggal lebih awal agar orang tua yang bekerja dapat mengatur jadwal tenang.",
   },
   {
     id: "hc-auto",
-    title: "Enable automated battery & thermal safety scripts before peak rush",
-    detail: "Keep autonomous fleet units reliable while teams run leaner shifts.",
+    title: "Aktifkan skrip pengaman baterai & suhu sebelum lonjakan permintaan",
+    detail: "Pastikan armada otonom tetap andal saat tim bertugas dengan formasi lebih ramping.",
   },
   {
     id: "hc-mentor",
-    title: "Nominate 2–4 internal engineers or managers as guest mentors",
-    detail: "Inspire children and teens with real-world career stories.",
+    title: "Tunjuk 2–4 insinyur atau manajer internal sebagai mentor tamu",
+    detail: "Inspirasi anak dan remaja dengan kisah karier serta praktik nyata.",
   },
   {
     id: "hc-audit",
-    title: "Schedule weekly CSV/PDF operational & family-impact check-ins",
-    detail: "Track SLA continuity, risk alerts, and participation side by side.",
+    title: "Jadwalkan evaluasi laporan CSV/PDF operasional & dampak mingguan",
+    detail: "Pantau keberlanjutan SLA, peringatan risiko, dan partisipasi secara berdampingan.",
   },
 ];
 
@@ -127,7 +127,6 @@ export function CorporateCommunitySection({
   }, [robots]);
 
   const impact = useMemo(() => {
-    // Assumptions: ~40% of staff are parents with school-age kids, 3 focused hrs recovered per week per parent
     const participatingParents = Math.max(1, Math.round(employeeCount * 0.4));
     const focusedHoursRecovered = participatingParents * holidayWeeks * 3;
     const communityKidsSponsored = Math.max(
@@ -163,28 +162,28 @@ export function CorporateCommunitySection({
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400">
             <Building2 className="h-3.5 w-3.5" />
-            <span>The Community for Corporates</span>
+            <span>Komunitas untuk Korporasi</span>
           </div>
           <h2
             className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-tight"
             style={{ textWrap: "balance" }}
           >
-            Improve business performance during holiday periods
+            Tingkatkan kinerja bisnis selama periode liburan
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Partner with the club to support working parents through school breaks, keep holiday operations steady with autonomous readiness, and invest directly in the next generation of creative technology builders.
+            Bermitra dengan SantriCity Club untuk mendukung orang tua yang bekerja sepanjang masa libur sekolah, menjaga kelancaran operasional lewat kesiapan armada otonom, dan berinvestasi langsung bagi generasi kreator teknologi berikutnya.
           </p>
         </div>
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 px-5 py-3.5 shrink-0">
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            Live Fleet Holiday Readiness
+            Kesiapan Armada Periode Libur
           </p>
           <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
             {fleetReadyPct}%
           </p>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            {robots.length} units monitored across hubs
+            {robots.length} unit dipantau lintas hub
           </p>
         </div>
       </div>
@@ -211,10 +210,10 @@ export function CorporateCommunitySection({
         <div className="xl:col-span-7 p-6 space-y-6">
           <div>
             <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-              Holiday Performance Estimator
+              Estimator Kinerja Liburan Korporasi
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Estimate recovered working-parent focus and community impact across peak holiday weeks.
+              Hitung perkiraan jam fokus karyawan yang terjaga dan dampak komunitas selama pekan liburan.
             </p>
           </div>
 
@@ -222,10 +221,10 @@ export function CorporateCommunitySection({
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-700 dark:text-slate-300">
-                  Team Size (Employees)
+                  Jumlah Karyawan
                 </span>
                 <span className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                  {employeeCount}
+                  {employeeCount} orang
                 </span>
               </div>
               <input
@@ -235,7 +234,7 @@ export function CorporateCommunitySection({
                 step={10}
                 value={employeeCount}
                 onChange={(e) => setEmployeeCount(Number(e.target.value))}
-                aria-label="Corporate team size"
+                aria-label="Jumlah karyawan"
                 className="w-full accent-blue-700"
               />
             </div>
@@ -243,10 +242,10 @@ export function CorporateCommunitySection({
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-700 dark:text-slate-300">
-                  Holiday / Break Weeks per Year
+                  Pekan Libur per Tahun
                 </span>
                 <span className="font-mono font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
-                  {holidayWeeks} weeks
+                  {holidayWeeks} minggu
                 </span>
               </div>
               <input
@@ -255,7 +254,7 @@ export function CorporateCommunitySection({
                 max={12}
                 value={holidayWeeks}
                 onChange={(e) => setHolidayWeeks(Number(e.target.value))}
-                aria-label="Holiday weeks per year"
+                aria-label="Pekan libur per tahun"
                 className="w-full accent-emerald-600"
               />
             </div>
@@ -264,7 +263,7 @@ export function CorporateCommunitySection({
           <div className="grid grid-cols-2 sm:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 bg-slate-50/60 dark:bg-slate-950/40">
             <div className="p-4">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Supported Parents
+                Orang Tua Terbantu
               </p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                 {impact.participatingParents}
@@ -272,7 +271,7 @@ export function CorporateCommunitySection({
             </div>
             <div className="p-4">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Focus Hours / Yr
+                Jam Fokus / Tahun
               </p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-blue-700 dark:text-blue-400">
                 {impact.focusedHoursRecovered}
@@ -280,7 +279,7 @@ export function CorporateCommunitySection({
             </div>
             <div className="p-4">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Continuity Lift
+                Stabilitas Operasi
               </p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                 +{impact.estContinuityLiftPct}%
@@ -288,7 +287,7 @@ export function CorporateCommunitySection({
             </div>
             <div className="p-4">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Youth Sponsored
+                Beasiswa Pelajar
               </p>
               <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                 {impact.communityKidsSponsored}
@@ -339,10 +338,10 @@ export function CorporateCommunitySection({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Holiday Readiness Checklist
+                  Daftar Periksa Kesiapan Liburan
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Four steps to prepare teams and fleet systems before peak breaks.
+                  Empat langkah menyiapkan tim dan sistem armada sebelum puncak liburan.
                 </p>
               </div>
               <span className="font-mono text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
@@ -390,7 +389,7 @@ export function CorporateCommunitySection({
                 onClick={() => onNavigate("overview")}
                 className="inline-flex items-center gap-1 font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
               >
-                Fleet & Audit Reports
+                Armada & Laporan Audit
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
               <button
@@ -398,7 +397,7 @@ export function CorporateCommunitySection({
                 onClick={() => onNavigate("sdgs")}
                 className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap"
               >
-                View SDGs Impact
+                Lihat Dampak SDGs
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -408,13 +407,13 @@ export function CorporateCommunitySection({
             type="button"
             onClick={() =>
               onConsult(
-                `Draft a concise corporate partnership proposal for the "${selectedTier.name}" tier aimed at improving business performance during holiday periods: ${employeeCount} employees, ${holidayWeeks} break weeks/year, ~${impact.focusedHoursRecovered} recovered parent focus hours/year, and ${impact.communityKidsSponsored} local youth sponsored. Current fleet holiday readiness is ${fleetReadyPct}%.`,
+                `Susun draf proposal kemitraan korporasi ringkas untuk paket "${selectedTier.name}" guna meningkatkan kinerja bisnis selama periode liburan: ${employeeCount} karyawan, ${holidayWeeks} minggu libur/tahun, sekitar ${impact.focusedHoursRecovered} jam fokus orang tua terjaga per tahun, dan ${impact.communityKidsSponsored} pelajar lokal terbantu beasiswa. Kesiapan armada saat ini ${fleetReadyPct}%.`,
               )
             }
             className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-4 py-2.5 text-xs font-medium text-white transition-colors"
           >
             <MessageSquare className="h-3.5 w-3.5" />
-            Draft corporate holiday proposal with AI
+            Susun proposal korporasi dengan AI
           </button>
         </div>
       </div>
