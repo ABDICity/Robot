@@ -18,8 +18,11 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { AcademyImpactView } from "./components/AcademyImpactView";
 import { AnalyticsView } from "./components/AnalyticsView";
 import { AudioAlertModal } from "./components/AudioAlertModal";
+import { AuditReportMenu } from "./components/AuditReportMenu";
+import { CodingStudioView } from "./components/CodingStudioView";
 import { FleetTableView } from "./components/FleetTableView";
 import { IslamicityView } from "./components/IslamicityView";
 import { LocalRobotsView } from "./components/LocalRobotsView";
@@ -51,6 +54,12 @@ import {
   getSeverityTextColor,
   stepRobotsSimulation,
 } from "./lib/fleetEngine";
+import {
+  exportFleetAuditCsv,
+  exportFleetAuditPdf,
+  exportFleetTelemetryJson,
+} from "./lib/reportExporter";
+import type { ScriptCommandAction } from "./lib/codingTemplates";
 import type {
   AiAnalysisResponse,
   AssistantAction,
@@ -86,6 +95,8 @@ const VIEW_TITLES: Record<NavView, string> = {
   blueprints: "Konsep Robot Lokal",
   sdgs: "Dampak SDGs",
   islamicity: "Islamicity Kaffah",
+  coding: "Coding It Yourself",
+  academy: "Akademi & Dampak",
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -833,6 +844,8 @@ export default function App() {
             "blueprints",
             "sdgs",
             "islamicity",
+            "coding",
+            "academy",
           ].includes(action.view)
         ) {
           setActiveView(action.view);
@@ -1041,6 +1054,67 @@ export default function App() {
     }
   }
 
+  function handleExportAuditCsv() {
+    const filename = exportFleetAuditCsv({
+      robots,
+      zones,
+      predictions: mergedPredictions,
+      missions,
+      auditLogs,
+      scaleFilter,
+      slaRate: kpis.sla,
+      activeAlertCount,
+    });
+    addAuditLog(
+      "Laporan audit CSV diunduh",
+      filename,
+      `${scopedRobots.length} unit · ${mergedPredictions.length} prediksi`,
+      "Operator",
+    );
+    showToast(`Laporan CSV berhasil diunduh: ${filename}`);
+  }
+
+  function handleExportAuditPdf() {
+    const filename = exportFleetAuditPdf({
+      robots,
+      zones,
+      predictions: mergedPredictions,
+      missions,
+      auditLogs,
+      scaleFilter,
+      slaRate: kpis.sla,
+      activeAlertCount,
+    });
+    addAuditLog(
+      "Laporan audit PDF diunduh",
+      filename,
+      `${scopedRobots.length} unit · SLA ${kpis.sla}%`,
+      "Operator",
+    );
+    showToast(`Laporan PDF berhasil diunduh: ${filename}`);
+  }
+
+  function handleExportTelemetryJson() {
+    const filename = exportFleetTelemetryJson({
+      robots,
+      zones,
+      predictions: mergedPredictions,
+      missions,
+      auditLogs,
+      scaleFilter,
+      slaRate: kpis.sla,
+      activeAlertCount,
+      telemetryHistory,
+    });
+    addAuditLog(
+      "Metrik telemetri JSON diekspor",
+      filename,
+      `${scopedRobots.length} unit · ${telemetryHistory.length} titik waktu`,
+      "Operator",
+    );
+    showToast(`Data telemetri JSON berhasil diunduh: ${filename}`);
+  }
+
   const selectedRobot = useMemo(
     () => robots.find((r) => r.id === selectedRobotId) || null,
     [robots, selectedRobotId],
@@ -1183,6 +1257,13 @@ export default function App() {
                       </button>
                     ))}
                   </div>
+
+                  <AuditReportMenu
+                    onDownloadCsv={handleExportAuditCsv}
+                    onDownloadPdf={handleExportAuditPdf}
+                    onDownloadJson={handleExportTelemetryJson}
+                    label="Unduh Laporan"
+                  />
                 </div>
               </div>
 
@@ -1461,11 +1542,18 @@ export default function App() {
               hubs={INITIAL_HUBS}
               onSelectRobot={setSelectedRobotId}
               onAddRobot={handleAddRobot}
+              onDownloadAuditCsv={handleExportAuditCsv}
+              onDownloadAuditPdf={handleExportAuditPdf}
+              onDownloadTelemetryJson={handleExportTelemetryJson}
             />
           )}
 
           {activeView === "analytics" && (
-            <AnalyticsView robots={robots} zones={zones} />
+            <AnalyticsView
+              robots={robots}
+              zones={zones}
+              onExportTelemetryJson={handleExportTelemetryJson}
+            />
           )}
 
           {activeView === "predictions" && (
@@ -1587,6 +1675,73 @@ export default function App() {
 
           {activeView === "islamicity" && (
             <IslamicityView
+              robots={robots}
+              onNavigate={setActiveView}
+              onConsult={(prompt: string) => {
+                setAssistantOpen(true);
+                void handleSendAssistantMessage(prompt);
+              }}
+            />
+          )}
+
+          {activeView === "coding" && (
+            <CodingStudioView
+              robots={robots}
+              zones={zones}
+              onExecuteActions={(actions: ScriptCommandAction[], scriptName: string) => {
+                let commandCount = 0;
+                let alertCount = 0;
+                let missionCount = 0;
+                for (const act of actions) {
+                  if (act.kind === "command" && act.robotId && act.command) {
+                    handleRobotCommand(act.robotId, act.command);
+                    commandCount++;
+                  } else if (act.kind === "alert" && act.message) {
+                    const level = act.level === "kritis" ? "kritis" : "waspada";
+                    unlockAudioContext();
+                    if (
+                      audioSettingsRef.current.enabled &&
+                      ((level === "kritis" &&
+                        audioSettingsRef.current.notifyOnCritical) ||
+                        (level === "waspada" &&
+                          audioSettingsRef.current.notifyOnRiskSpike))
+                    ) {
+                      playAlertSound(audioSettingsRef.current, level);
+                    }
+                    showToast(`[${scriptName}] ${act.message}`);
+                    alertCount++;
+                  } else if (act.kind === "mission" && act.mission) {
+                    const target = robotsRef.current.find(
+                      (r) => r.id === act.mission?.robotId,
+                    );
+                    handleCreateMission({
+                      title: act.mission.title,
+                      scale: target?.scale || "kecil",
+                      origin: act.mission.origin,
+                      destination: act.mission.destination,
+                      assignedRobotId: act.mission.robotId,
+                      priority: act.mission.priority,
+                      payloadKg: Math.round((target?.maxPayloadKg || 40) * 0.4),
+                    });
+                    missionCount++;
+                  }
+                }
+                addAuditLog(
+                  `Skrip dijalankan: ${scriptName}`,
+                  `${commandCount} perintah · ${missionCount} misi · ${alertCount} peringatan`,
+                  "Eksekusi langsung dari Coding It Yourself",
+                  "Operator",
+                );
+                if (alertCount === 0) {
+                  showToast(
+                    `Skrip "${scriptName}" mengeksekusi ${actions.length} tindakan pada armada.`,
+                  );
+                }
+              }}
+            />
+          )}
+          {activeView === "academy" && (
+            <AcademyImpactView
               robots={robots}
               onNavigate={setActiveView}
               onConsult={(prompt: string) => {

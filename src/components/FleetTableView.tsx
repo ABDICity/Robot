@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ArrowUpDown, Download, Plus, Search, X } from "lucide-react";
+import { ArrowUpDown, Plus, Search, X } from "lucide-react";
+import { AuditReportMenu } from "./AuditReportMenu";
 import { getStatusLabel, getStatusTextColor } from "../lib/fleetEngine";
 import type {
   FleetScale,
@@ -20,6 +21,9 @@ interface FleetTableViewProps {
     hubId: string;
     maxPayloadKg: number;
   }) => void;
+  onDownloadAuditCsv: () => void;
+  onDownloadAuditPdf: () => void;
+  onDownloadTelemetryJson: () => void;
 }
 
 type SortKey = "name" | "battery" | "motorTempC" | "riskScore" | "payload";
@@ -29,6 +33,9 @@ export function FleetTableView({
   hubs,
   onSelectRobot,
   onAddRobot,
+  onDownloadAuditCsv,
+  onDownloadAuditPdf,
+  onDownloadTelemetryJson,
 }: FleetTableViewProps) {
   const [query, setQuery] = useState("");
   const [scaleFilter, setScaleFilter] = useState<"semua" | FleetScale>("semua");
@@ -79,51 +86,6 @@ export function FleetTableView({
     }
   }
 
-  function handleExportCsv() {
-    const headers = [
-      "ID",
-      "Nama",
-      "Skala",
-      "Tipe",
-      "Hub",
-      "Zona",
-      "Status",
-      "Baterai (%)",
-      "Suhu Motor (C)",
-      "LiDAR (%)",
-      "Muatan (kg)",
-      "Kapasitas (kg)",
-      "Risiko (0-100)",
-      "Tugas Aktif",
-    ];
-    const rows = filtered.map((r) => [
-      r.id,
-      r.name,
-      r.scale === "besar" ? "Skala Besar" : "Skala Kecil",
-      r.type,
-      r.hubName,
-      r.zoneId,
-      getStatusLabel(r.status),
-      Math.round(r.battery),
-      r.motorTempC.toFixed(1),
-      r.lidarConfidence,
-      r.payloadKg,
-      r.maxPayloadKg,
-      r.riskScore,
-      `"${r.activeTask.replace(/"/g, '""')}"`,
-    ]);
-    const csv = [headers.join(","), ...rows.map((row) => row.join(","))].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `armada-kinetika-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  }
-
   function handleSubmitNewRobot(e: React.FormEvent) {
     e.preventDefault();
     if (!newName.trim()) return;
@@ -161,14 +123,12 @@ export function FleetTableView({
           </p>
         </div>
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-          >
-            <Download className="h-4 w-4 shrink-0" />
-            Unduh CSV
-          </button>
+          <AuditReportMenu
+            onDownloadCsv={onDownloadAuditCsv}
+            onDownloadPdf={onDownloadAuditPdf}
+            onDownloadJson={onDownloadTelemetryJson}
+            label="Unduh Laporan"
+          />
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}

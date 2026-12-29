@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FileJson } from "lucide-react";
 import {
   Area,
   Bar,
@@ -23,9 +24,14 @@ import type { RobotUnit, SpatialZone } from "../types/fleet";
 interface AnalyticsViewProps {
   robots: RobotUnit[];
   zones: SpatialZone[];
+  onExportTelemetryJson: () => void;
 }
 
-export function AnalyticsView({ robots, zones }: AnalyticsViewProps) {
+export function AnalyticsView({
+  robots,
+  zones,
+  onExportTelemetryJson,
+}: AnalyticsViewProps) {
   const [horizon, setHorizon] = useState<"6h" | "24h" | "7d">("24h");
 
   const horizonData = PREDICTIVE_HORIZON_DATA[horizon];
@@ -72,27 +78,37 @@ export function AnalyticsView({ robots, zones }: AnalyticsViewProps) {
           </p>
         </div>
 
-        <div className="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800 p-1 self-start sm:self-auto">
-          {(
-            [
-              { id: "6h", label: "6 Jam" },
-              { id: "24h", label: "24 Jam" },
-              { id: "7d", label: "7 Hari" },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => setHorizon(opt.id)}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                horizon === opt.id
-                  ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <div className="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+            {(
+              [
+                { id: "6h", label: "6 Jam" },
+                { id: "24h", label: "24 Jam" },
+                { id: "7d", label: "7 Hari" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setHorizon(opt.id)}
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  horizon === opt.id
+                    ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={onExportTelemetryJson}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap shrink-0"
+          >
+            <FileJson className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400 shrink-0" />
+            Ekspor JSON
+          </button>
         </div>
       </div>
 

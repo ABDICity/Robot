@@ -319,7 +319,7 @@ Panduan perilaku:
 2. Jika operator meminta tindakan operasional (contoh: membuka halaman tertentu, memfilter skala besar/kecil, mengirim unit ke pengisi daya, mengalihkan rute, kalibrasi LiDAR, inspeksi unit, menjalankan prediksi AI, menyimulasikan gangguan, atau menerapkan semua mitigasi), isi array "actions" dengan perintah terstruktur yang sesuai dan set "executeImmediately": true.
 3. Jika operator hanya bertanya informasi/analisis, berikan 0-2 "actions" opsional yang membantu sebagai saran dan set "executeImmediately": false.
 4. Nilai "type" pada actions yang diizinkan:
-   - "navigate" (isi "view": "overview" | "fleet" | "analytics" | "predictions" | "operations" | "blueprints" | "sdgs" | "islamicity")
+   - "navigate" (isi "view": "overview" | "fleet" | "analytics" | "predictions" | "operations" | "blueprints" | "sdgs" | "islamicity" | "coding" | "academy")
    - "filter_scale" (isi "scale": "semua" | "besar" | "kecil")
    - "charge_unit" (isi "targetId" dengan ID unit valid, mis. "KR-B04")
    - "reroute_unit" (isi "targetId" dengan ID unit valid)
@@ -393,6 +393,135 @@ Panduan perilaku:
       res.json({
         timestamp: new Date().toISOString(),
         ...parsed,
+      });
+    } catch (err) {
+      const details = getApiErrorDetails(err);
+      res.status(details.status).json({ error: details.error });
+    }
+  });
+
+  app.post("/api/ai/code-assist", async (req, res) => {
+    const ai = getGeminiClient();
+    if (!ai) {
+      res.status(503).json({
+        error:
+          "Kunci API Gemini belum dikonfigurasi pada server. Pastikan GEMINI_API_KEY tersedia di panel Settings > Secrets.",
+      });
+      return;
+    }
+
+    const { prompt: userPrompt, language, currentCode, mode, fleetSample } =
+      req.body ?? {};
+    if (typeof userPrompt !== "string" || !userPrompt.trim()) {
+      res.status(400).json({ error: "Instruksi atau pertanyaan kode tidak boleh kosong." });
+      return;
+    }
+
+    const lang =
+      language === "micropython" || language === "json" ? language : "javascript";
+    const taskMode = mode === "explain" ? "explain" : "generate";
+
+    const apiSpec =
+      lang === "javascript"
+        ? `API sandbox JavaScript Kinetika Cloud yang tersedia di ruang lingkup skrip:
+- robots: array unit armada ({ id, name, scale: "besar"|"kecil", type, status: "aktif"|"mengisi"|"waspada"|"terkendala"|"siaga", battery, motorTempC, lidarConfidence, riskScore, payloadKg, maxPayloadKg, zoneId, speedMs })
+- zones: array zona ({ id, name, congestionLevel })
+- stats: { total, active, charging, troubled, avgBattery, avgTemp }
+- log(pesan: string): cetak output ke konsol
+- command(robotId: string, tipe: "charge"|"reroute"|"calibrate"|"toggle_standby"): kirim perintah ke unit
+- alert(pesan: string, level?: "waspada"|"kritis"): tampilkan peringatan & bunyi audio kustom bila aktif
+- createMission({ title, robotId, origin, destination, priority?: "tinggi"|"normal"|"rendah" }): buat misi baru
+Penting: Jangan gunakan import/export/fetch/DOM/window. Tulis kode body skrip langsung (tanpa pembungkus markdown).`
+        : lang === "micropython"
+          ? `Target: MicroPython untuk mikrokontroler ESP32 / Raspberry Pi Pico pada robot lokal (Barista Kios, Table Runner UMKM, Rover Agritech). Gunakan kode Python bersih dengan komentar singkat Bahasa Indonesia dan mekanisme fail-safe (E-Stop / batas jarak).`
+          : `Target: Aturan JSON Deklaratif Kinetika Cloud dengan format:
+{
+  "name": "Nama aturan",
+  "rules": [
+    {
+      "id": "r1",
+      "description": "Deskripsi singkat",
+      "if": { "field": "battery" | "motorTempC" | "lidarConfidence" | "riskScore" | "payloadRatio", "op": "<" | "<=" | ">" | ">=" | "==", "value": 30 },
+      "then": { "action": "charge" | "reroute" | "calibrate" | "toggle_standby" | "alert_only", "message": "Pesan log" }
+    }
+  ]
+}`;
+
+    const instruction =
+      taskMode === "explain"
+        ? `Jelaskan secara ringkas dan mudah dipahami dalam Bahasa Indonesia cara kerja kode berikut, potensi risiko/bug, serta 1-2 ide peningkatan.
+Bahasa: ${lang}
+${apiSpec}
+
+Kode saat ini:
+${typeof currentCode === "string" ? currentCode : ""}
+
+Pertanyaan tambahan pengguna: ${userPrompt.trim()}
+
+Isi field "code" dengan string kosong jika tidak perlu mengubah kode, atau versi perbaikan bila pengguna memintanya.`
+        : `Tulis atau perbarui kode lengkap yang siap langsung dijalankan untuk fitur Coding It Yourself di Kinetika Cloud.
+Bahasa: ${lang}
+${apiSpec}
+Contoh ringkas telemetri armada saat ini: ${JSON.stringify(fleetSample ?? {})}
+
+Kode saat ini (referensi jika pengguna ingin memodifikasi):
+${typeof currentCode === "string" ? currentCode.slice(0, 4000) : ""}
+
+Permintaan pengguna: "${userPrompt.trim()}"
+
+Pastikan kode valid secara sintaks, aman, ringkas, dan memiliki komentar Bahasa Indonesia yang jelas. Jangan bungkus "code" dengan backticks markdown.`;
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: "gemini-helium",
+        input: instruction,
+        system_instruction:
+          "Kembalikan respons JSON terstruktur sesuai skema. Anda adalah Copilot Coding Robotika Kinetika Cloud. Seluruh penjelasan dan komentar kode wajib dalam Bahasa Indonesia yang jernih dan praktis.",
+        generation_config: {
+          thinking_level: "low",
+        },
+        store: false,
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema: {
+            type: "object",
+            properties: {
+              code: {
+                type: "string",
+                description:
+                  "Kode sumber bersih tanpa blok backticks markdown.",
+              },
+              explanation: {
+                type: "string",
+                description:
+                  "Penjelasan singkat 2-4 kalimat dalam Bahasa Indonesia.",
+              },
+              safetyNote: {
+                type: "string",
+                description:
+                  "Catatan keselamatan atau saran pengujian singkat (1 kalimat).",
+              },
+            },
+            required: ["code", "explanation", "safetyNote"],
+          },
+        },
+      });
+
+      const raw = interaction.output_text?.trim();
+      if (!raw) {
+        res.status(502).json({
+          error: "Copilot AI tidak mengembalikan keluaran kode.",
+        });
+        return;
+      }
+
+      const parsed = JSON.parse(raw);
+      res.json({
+        ...parsed,
+        language: lang,
+        mode: taskMode,
+        timestamp: new Date().toISOString(),
       });
     } catch (err) {
       const details = getApiErrorDetails(err);

@@ -2,7 +2,9 @@ import { useState } from "react";
 import {
   Activity,
   Bot,
+  Code2,
   Compass,
+  GraduationCap,
   Landmark,
   LayoutDashboard,
   Leaf,
@@ -43,6 +45,8 @@ const NAV_ITEMS: Array<{
   { id: "blueprints", label: "Konsep Robot Lokal", icon: Compass },
   { id: "sdgs", label: "Dampak SDGs", icon: Leaf },
   { id: "islamicity", label: "Islamicity Kaffah", icon: Landmark },
+  { id: "coding", label: "Coding It Yourself", icon: Code2 },
+  { id: "academy", label: "Akademi & Dampak", icon: GraduationCap },
 ];
 
 export function Sidebar({

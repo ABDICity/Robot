@@ -14,10 +14,12 @@ export const MEDIA_ASSETS = {
   autonomousForklift: "/src/assets/images/autonomous_forklift_1797771456950.jpg",
   operatorAvatar: "/src/assets/images/operator_avatar_1797771457134.jpg",
   assistantAvatar: "/src/assets/images/kinetika_assistant_robot_1797771841443.jpg",
-  baristaKios: "/src/assets/images/robot_barista_kios_1797807085045.jpg",
-  umkmRunner: "/src/assets/images/robot_umkm_runner_1797807086325.jpg",
+  baristaKios: "/src/assets/images/robot_barista_kios_baru_1798537100915.jpg",
+  umkmRunner: "/src/assets/images/robot_umkm_hijab_1798537304846.jpg",
   agritechRover: "/src/assets/images/rover_agritech_kebun_1797807086451.jpg",
   islamicityHub: "/src/assets/images/islamicity_kaffah_hub_1797818741895.jpg",
+  academyMentors: "/src/assets/images/academy_mentors_hijab_1798536867885.jpg",
+  kidsCreatorLab: "/src/assets/images/kids_creator_lab_1798536640921.jpg",
 };
 
 export function getImageForRobotType(type: RobotType): string {
