@@ -12,7 +12,7 @@ export const MEDIA_ASSETS = {
   amrHeavyPallet: "/src/assets/images/amr_heavy_pallet_1797771454609.jpg",
   microDeliveryBot: "/src/assets/images/micro_delivery_bot_1797771457342.jpg",
   autonomousForklift: "/src/assets/images/autonomous_forklift_1797771456950.jpg",
-  operatorAvatar: "/src/assets/images/operator_avatar_1797771457134.jpg",
+  operatorAvatar: "/src/assets/images/nadif_avatar_hijab_1798615950227.jpg",
   assistantAvatar: "/src/assets/images/kinetika_assistant_robot_1797771841443.jpg",
   baristaKios: "/src/assets/images/robot_barista_kios_baru_1798537100915.jpg",
   umkmRunner: "/src/assets/images/robot_umkm_hijab_1798537304846.jpg",

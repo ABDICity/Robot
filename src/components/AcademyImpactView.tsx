@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   CheckSquare,
+  FolderOpen,
   MessageSquare,
   Square,
 } from "lucide-react";
 import { CodersClubSection } from "./CodersClubSection";
 import { CorporateCommunitySection } from "./CorporateCommunitySection";
 import { CreationLabSection } from "./CreationLabSection";
+import { SantriValuesSection } from "./SantriValuesSection";
 import { MEDIA_ASSETS } from "../lib/fleetData";
 import type { NavView, RobotUnit } from "../types/fleet";
 
@@ -405,6 +407,9 @@ export function AcademyImpactView({
         </div>
       </div>
 
+      {/* Core Values, Vision/Mission & Scope IT / SantriCity Club Ecosystem */}
+      <SantriValuesSection onNavigate={onNavigate} onConsult={onConsult} />
+
       {/* Future Creators Lab: Creation is the goal, technology is the tool */}
       <CreationLabSection onNavigate={onNavigate} onConsult={onConsult} />
 
@@ -429,18 +434,28 @@ export function AcademyImpactView({
               Pilih jalur belajar untuk menandai modul selesai dan langsung berlatih di halaman terkait.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              onConsult(
-                `Rancang sesi mentoring 1 minggu untuk mahasiswa dan teknisi muda pada jalur "${activeTrack.title}" menggunakan unit aktif di Kinetika Cloud saat ini (${robots.length} unit, progres ${completedIds.length}/${totalModules} modul).`,
-              )
-            }
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
-          >
-            <MessageSquare className="h-3.5 w-3.5" />
-            Susun Modul dengan AI
-          </button>
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate("kurikulum")}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              <FolderOpen className="h-3.5 w-3.5" />
+              Buka Kurikulum DAI (Google Drive)
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onConsult(
+                  `Rancang sesi mentoring 1 minggu untuk mahasiswa dan teknisi muda pada jalur "${activeTrack.title}" menggunakan unit aktif di Kinetika Cloud saat ini (${robots.length} unit, progres ${completedIds.length}/${totalModules} modul).`,
+                )
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              <MessageSquare className="h-3.5 w-3.5" />
+              Susun Modul dengan AI
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12">

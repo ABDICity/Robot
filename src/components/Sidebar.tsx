@@ -4,6 +4,7 @@ import {
   Bot,
   Code2,
   Compass,
+  FolderOpen,
   GraduationCap,
   Landmark,
   LayoutDashboard,
@@ -47,6 +48,7 @@ const NAV_ITEMS: Array<{
   { id: "islamicity", label: "Islamicity Kaffah", icon: Landmark },
   { id: "coding", label: "Coding It Yourself", icon: Code2 },
   { id: "academy", label: "Akademi & Dampak", icon: GraduationCap },
+  { id: "kurikulum", label: "Kurikulum DAI", icon: FolderOpen },
 ];
 
 export function Sidebar({
@@ -168,17 +170,19 @@ export function Sidebar({
               NR
             </div>
           ) : (
-            <img
-              src={MEDIA_ASSETS.operatorAvatar}
-              alt="Nadia Rahman"
-              referrerPolicy="no-referrer"
-              onError={() => setAvatarFailed(true)}
-              className="h-9 w-9 rounded-full object-cover object-top border border-slate-200 dark:border-slate-700 shrink-0"
-            />
+            <div className="h-9 w-9 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-200 dark:bg-slate-700">
+              <img
+                src={MEDIA_ASSETS.operatorAvatar}
+                alt="Nadifa Rahman"
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
+                className="h-full w-full object-cover object-center scale-[1.06]"
+              />
+            </div>
           )}
           <div className="min-w-0">
             <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-              Nadia Rahman
+              Nadifa Rahman
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               Operasi Logistik Nasional

@@ -29,7 +29,8 @@ export type NavView =
   | "sdgs"
   | "islamicity"
   | "coding"
-  | "academy";
+  | "academy"
+  | "kurikulum";
 
 export type MitigationActionType =
   | "reroute_congestion"

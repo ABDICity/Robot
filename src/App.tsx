@@ -23,6 +23,7 @@ import { AnalyticsView } from "./components/AnalyticsView";
 import { AudioAlertModal } from "./components/AudioAlertModal";
 import { AuditReportMenu } from "./components/AuditReportMenu";
 import { CodingStudioView } from "./components/CodingStudioView";
+import { DaiCurriculumView } from "./components/DaiCurriculumView";
 import { FleetTableView } from "./components/FleetTableView";
 import { IslamicityView } from "./components/IslamicityView";
 import { LocalRobotsView } from "./components/LocalRobotsView";
@@ -97,6 +98,7 @@ const VIEW_TITLES: Record<NavView, string> = {
   islamicity: "Islamicity Kaffah",
   coding: "Coding It Yourself",
   academy: "Akademi & Dampak",
+  kurikulum: "Kurikulum DAI",
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -846,6 +848,7 @@ export default function App() {
             "islamicity",
             "coding",
             "academy",
+            "kurikulum",
           ].includes(action.view)
         ) {
           setActiveView(action.view);
@@ -1743,6 +1746,16 @@ export default function App() {
           {activeView === "academy" && (
             <AcademyImpactView
               robots={robots}
+              onNavigate={setActiveView}
+              onConsult={(prompt: string) => {
+                setAssistantOpen(true);
+                void handleSendAssistantMessage(prompt);
+              }}
+            />
+          )}
+
+          {activeView === "kurikulum" && (
+            <DaiCurriculumView
               onNavigate={setActiveView}
               onConsult={(prompt: string) => {
                 setAssistantOpen(true);
